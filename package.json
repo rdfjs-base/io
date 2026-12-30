@@ -1,6 +1,6 @@
 {
   "name": "@rdfjs/io",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "I/O operations for RDF/JS streams and datasets",
   "type": "module",
   "main": "index.js",
