@@ -14,7 +14,7 @@ class Factory {
         fromText: (mediaType, text, args) => streamIo.fromText(mediaType, text, { ...args, factory: this }),
         fromURL: (url, args) => streamIo.fromURL(url, { ...args, factory: this }),
         toText: (mediaType, stream, args) => streamIo.toText(mediaType, stream, { ...args, factory: this }),
-        toURL: (url, stream, args) => streamIo.toURL(url, { ...args, factory: this })
+        toURL: (url, stream, args) => streamIo.toURL(url, stream, { ...args, factory: this })
       }
     }
   }
