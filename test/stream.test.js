@@ -182,6 +182,28 @@ describe('stream', () => {
       deepStrictEqual(actualArgs, { a: 'b', c: 'd' })
     })
 
+    it('should forward prefix events', async () => {
+      const prefixes = []
+      const factory = env.clone()
+
+      factory.fetch = async () => {
+        return {
+          ok: true,
+          quadStream: async () => {
+            const text = '@prefix ex: <http://example.org/>. ex:subject ex:predicate ex:object.'
+
+            return factory.formats.parsers.import('text/turtle', Readable.from([text]))
+          }
+        }
+      }
+
+      const stream = fromURL('', { factory })
+      stream.on('prefix', (prefix, namespace) => prefixes.push([prefix, namespace.value]))
+      await chunks(stream)
+
+      deepStrictEqual(prefixes, [['ex', 'http://example.org/']])
+    })
+
     it('should forward errors from fetch', async () => {
       const factory = env.clone()
 
