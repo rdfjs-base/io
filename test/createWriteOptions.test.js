@@ -33,6 +33,30 @@ describe('createWriteOptions', () => {
     strictEqual(result.headers.get('content-type'), 'text/turtle')
   })
 
+  it('should support file extensions with digits', () => {
+    const result = createWriteOptions('example.n3')
+
+    strictEqual(result.headers.get('content-type'), 'text/n3')
+  })
+
+  it('should support upper case file extensions', () => {
+    const result = createWriteOptions('example.TTL')
+
+    strictEqual(result.headers.get('content-type'), 'text/turtle')
+  })
+
+  it('should set the content-type header for file URLs with a known file extension', () => {
+    const result = createWriteOptions(new URL('file:///example.jsonld'))
+
+    strictEqual(result.headers.get('content-type'), 'application/ld+json')
+  })
+
+  it('should not set the content-type header for URLs with an unknown or missing file extension', () => {
+    for (const url of ['http://example.org/example.txt', 'http://example.org/example', 'file:///example.txt', 'file:///example']) {
+      strictEqual(createWriteOptions(url).headers.get('content-type'), null)
+    }
+  })
+
   it('should not set the content-type header if the file extension is unknown', () => {
     const result = createWriteOptions('example.txt')
 

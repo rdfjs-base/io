@@ -11,6 +11,10 @@ describe('mediaTypes', () => {
     strictEqual(mediaTypes.get('json'), 'application/ld+json')
   })
 
+  it('should contain an entry for jsonld -> application/ld+json', () => {
+    strictEqual(mediaTypes.get('jsonld'), 'application/ld+json')
+  })
+
   it('should contain an entry for n3 -> text/n3', () => {
     strictEqual(mediaTypes.get('n3'), 'text/n3')
   })
