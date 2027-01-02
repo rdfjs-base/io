@@ -51,6 +51,7 @@ function fromURL (url, { factory, mediaType, ...args }) {
 
       stream
         .on('error', err => output.destroy(err))
+        .on('prefix', (prefix, namespace) => output.emit('prefix', prefix, namespace))
         .pipe(output)
     } catch (err) {
       output.destroy(err)
